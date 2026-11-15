@@ -1,6 +1,6 @@
 name: env_predict_future_sales
 channels:
-  - conda-forge
+  - defaults
 dependencies:
   - python=3.11
   - pip
@@ -9,12 +9,23 @@ dependencies:
   - tqdm
   - ipython
   - jupyterlab
-  - matplotlib
+  # Versiones mínimas: el notebook se verificó con pandas 3.1.0 y matplotlib 3.11.2.
+  # No se probaron versiones anteriores, por eso se usan las verificadas como mínimo.
+  - matplotlib>=3.11
   - notebook
   - numpy
-  - pandas
+  - pandas>=3.1
   - scikit-learn
   - ruff
+  # EDA
+  - seaborn
+  - scipy
+  # statsmodels >= 0.15: el notebook usa acf(..., result_object=False), disponible desde 0.15
+  - statsmodels>=0.15
+  # jinja2: requerido por pandas para las tablas con formato (DataFrame.style)
+  - jinja2>=3.1
+  - ipykernel
+  - jupyter
   - pip:
     - python-dotenv
     - -e .
